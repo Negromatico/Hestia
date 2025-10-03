@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juega Con Hestia y Kirby</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌟 Juega Con Hestia y Kirby 🌟</h1>
+            <p>¡Observa cuál Kirby absorbe la bolita, cada jugador elige uno y luego se revela quién ganó!</p>
+        </header>
+
+        <div class="game-container">
+            <div class="contestants-sidebar left" id="contestantsLeft">
+                <h4>👥 Jugadores</h4>
+                <div class="contestants-list-sidebar" id="contestantsList">
+                    <div class="contestant-item-sidebar">
+                        <span class="contestant-name">Jugador 1</span>
+                        <span class="contestant-choice">Sin elegir</span>
+                    </div>
+                </div>
+                <div class="add-contestant-sidebar">
+                    <input type="text" id="newContestantName" placeholder="Nuevo jugador" maxlength="15">
+                    <button id="addContestant" class="add-btn-small">➕</button>
+                </div>
+                <div class="current-player-info" id="currentPlayerInfo" style="display: none;">
+                    <h5>🎯 Jugador Activo</h5>
+                    <div class="active-player" id="activePlayerName">Ninguno</div>
+                    <button id="clearSelection" class="clear-btn">🔄 Cambiar</button>
+                </div>
+                <div class="game-controls">
+                    <button id="revealWinner" class="reveal-btn" style="display: none;">🎉 Revelar Ganador</button>
+                    <button id="newRound" class="new-round-btn" style="display: none;">🔄 Nueva Ronda</button>
+                </div>
+            </div>
+
+            <div class="game-area" id="gameArea">
+                <div class="ball" id="ball"></div>
+                <div class="message" id="message">
+                    Agrega jugadores y presiona "Iniciar Juego" para comenzar la ronda
+                </div>
+            </div>
+
+            <div class="contestants-sidebar right" id="contestantsRight">
+                <h4>🏆 Ranking</h4>
+                <div class="ranking-list" id="rankingList">
+                    <!-- Se llenará automáticamente -->
+                </div>
+            </div>
+        </div>
+
+        <div class="controls-panel" id="controlsPanel">
+            <div class="control-group">
+                <label for="kirbyCount">Número de Kirbys:</label>
+                <input type="number" id="kirbyCount" min="2" max="50" value="5" step="1">
+                <span id="kirbyCountDisplay">5</span>
+            </div>
+            
+            <div class="control-group">
+                <label for="gameSpeed">Velocidad (1-1000):</label>
+                <input type="range" id="gameSpeed" min="1" max="1000" value="500" step="1">
+                <span id="gameSpeedDisplay">500</span>
+            </div>
+            
+            <div class="control-group">
+                <label for="movementTime">Tiempo de movimiento (segundos):</label>
+                <input type="number" id="movementTime" min="1" max="30" value="5" step="1">
+                <span id="movementTimeDisplay">5s</span>
+            </div>
+            
+            <button id="startGame" class="start-btn">🎮 Iniciar Juego</button>
+        </div>
+
+        <div class="controls-overlay" id="controlsOverlay" style="display: none;">
+            <div class="controls-panel-centered">
+                <button class="close-overlay-btn" id="closeOverlay">✕</button>
+                <h2>🎮 Configurar Nuevo Juego</h2>
+                <div class="control-group">
+                    <label for="kirbyCountOverlay">Número de Kirbys:</label>
+                    <input type="number" id="kirbyCountOverlay" min="2" max="50" value="5" step="1">
+                    <span id="kirbyCountDisplayOverlay">5</span>
+                </div>
+                
+                <div class="control-group">
+                    <label for="gameSpeedOverlay">Velocidad (1-1000):</label>
+                    <input type="range" id="gameSpeedOverlay" min="1" max="1000" value="500" step="1">
+                    <span id="gameSpeedDisplayOverlay">500</span>
+                </div>
+                
+                <div class="control-group">
+                    <label for="movementTimeOverlay">Tiempo de movimiento (segundos):</label>
+                    <input type="number" id="movementTimeOverlay" min="1" max="30" value="5" step="1">
+                    <span id="movementTimeDisplayOverlay">5s</span>
+                </div>
+                
+                <button id="startGameOverlay" class="start-btn">🎮 Iniciar Juego</button>
+            </div>
+        </div>
+
+        <div class="result-panel" id="resultPanel" style="display: none;">
+            <div class="result-message" id="resultMessage"></div>
+            <button id="playAgain" class="play-again-btn">🔄 Jugar de Nuevo</button>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 Instrucciones:</h3>
+            <ol>
+                <li>Selecciona el número de Kirbys, la velocidad y el tiempo de movimiento</li>
+                <li>Presiona "Iniciar Juego"</li>
+                <li>Observa cuál Kirby absorbe la bolita roja</li>
+                <li>Los Kirbys correrán y se mezclarán durante el tiempo configurado</li>
+                <li>Cuando se detengan, haz clic en el Kirby que crees que tiene la bolita</li>
+            </ol>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
